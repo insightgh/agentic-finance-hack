@@ -74,18 +74,18 @@ function PlanDetails({ plan }: { plan: RecoveryPlan }) {
       {plan.rationale ? <p className="max-w-4xl text-[12.5px] leading-relaxed text-ink-muted">{plan.rationale}</p> : null}
 
       <div className="grid grid-cols-3 gap-6">
-        <DetailBlock title={`Operations (${plan.operations.length})`}>
+        <DetailBlock title={`Operations (${(plan.operations ?? []).length})`}>
           <ol className="space-y-1.5">
-            {plan.operations.map((op, i) => (
+            {(plan.operations ?? []).map((op, i) => (
               <OpLine key={i} op={op} i={i} />
             ))}
           </ol>
         </DetailBlock>
 
         <DetailBlock title="Invariants">
-          {plan.validation_results.length ? (
+          {(plan.validation_results ?? []).length ? (
             <ul className="space-y-1">
-              {plan.validation_results.map((v) => (
+              {(plan.validation_results ?? []).map((v) => (
                 <li key={v.code} className="flex items-start gap-1.5 text-[12px]" title={v.detail ?? v.description}>
                   {v.passed ? (
                     <Check className="mt-[2px] h-3.5 w-3.5 shrink-0 text-positive-600" aria-label="passed" />
@@ -148,7 +148,7 @@ function PlanDetails({ plan }: { plan: RecoveryPlan }) {
             </Row>
             {d.invoices?.length ? (
               <div className="mt-1.5 space-y-0.5 border-t border-line pt-1.5">
-                {d.invoices.map((inv) => (
+                {(d.invoices ?? []).map((inv) => (
                   <div key={inv.invoice_id} className="flex items-center justify-between gap-2 text-[12px]">
                     <Mono className="text-ink-muted">{inv.invoice_id}</Mono>
                     <span className="flex items-center gap-1 tabular-nums">
@@ -166,7 +166,7 @@ function PlanDetails({ plan }: { plan: RecoveryPlan }) {
             ) : null}
             {d.collections?.length ? (
               <div className="mt-1 space-y-0.5">
-                {d.collections.map((c) => (
+                {(d.collections ?? []).map((c) => (
                   <div key={c.collection_action_id} className="flex items-center justify-between gap-2 text-[12px]">
                     <Mono className="truncate text-ink-muted">{c.collection_action_id}</Mono>
                     <span className="flex shrink-0 items-center gap-1">
@@ -181,7 +181,7 @@ function PlanDetails({ plan }: { plan: RecoveryPlan }) {
             {d.journal_entries_added?.length ? (
               <div className="mt-1 text-[11.5px] text-ink-faint">
                 {d.journal_entries_added.length} journal entr{d.journal_entries_added.length === 1 ? 'y' : 'ies'} added:{' '}
-                {d.journal_entries_added.map((j) => humanize(j.entry_type)).join(', ')}
+                {(d.journal_entries_added ?? []).map((j) => humanize(j.entry_type)).join(', ')}
               </div>
             ) : null}
           </DetailBlock>
@@ -268,7 +268,7 @@ function PlanDetails({ plan }: { plan: RecoveryPlan }) {
         <div className="rounded-md bg-warning-50 px-3 py-2 text-[12px] text-warning-700">
           <div className="font-semibold">Requires approval</div>
           <ul className="mt-0.5 list-disc space-y-0.5 pl-4 leading-snug">
-            {plan.approval_reasons.map((r, i) => (
+            {(plan.approval_reasons ?? []).map((r, i) => (
               <li key={i}>{r}</li>
             ))}
           </ul>
@@ -282,8 +282,8 @@ function PlanRow({ plan, selected }: { plan: RecoveryPlan; selected: boolean }) 
   const [open, setOpen] = useState(false);
   const executed = plan.status === 'EXECUTED';
   const local = plan.simulation_mode === 'LOCAL';
-  const passed = plan.validation_results.filter((v) => v.passed).length;
-  const total = plan.validation_results.length;
+  const passed = (plan.validation_results ?? []).filter((v) => v.passed).length;
+  const total = (plan.validation_results ?? []).length;
   const failedCount = total - passed;
   const detailsId = `plan-details-${plan.plan_id}`;
   const rowBg = selected ? 'bg-brand-50/40' : open ? 'bg-raised' : 'hover:bg-raised';
