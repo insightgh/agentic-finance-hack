@@ -34,13 +34,8 @@ function ModeBadge({ text }: { text: string }) {
 
 function Wordmark() {
   return (
-    <div className="flex shrink-0 items-center gap-2.5">
-      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-600">
-        <svg viewBox="0 0 24 24" className="h-4 w-4 text-panel" aria-hidden>
-          <path d="M11 6 4 12l7 6V6Zm9 0-7 6 7 6V6Z" fill="currentColor" />
-        </svg>
-      </div>
-      <span className="text-[15px] font-semibold tracking-tight text-ink">Rewind</span>
+    <div className="flex shrink-0 items-center">
+      <img src="/logo.png" alt="Rewind" className="h-[22px] w-auto select-none" draggable={false} />
     </div>
   );
 }

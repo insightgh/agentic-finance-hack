@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-white.png">
+    <img src="docs/assets/logo.png" alt="Rewind" width="320">
+  </picture>
+</p>
+
 # Rewind
 
 **The financial agent that learns how to fix itself.**
