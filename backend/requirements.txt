@@ -1,0 +1,16 @@
+# Core (pinned to versions verified in this build)
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pymongo==4.20.2
+httpx==0.29.0
+python-dotenv
+sse-starlette
+# Sponsor SDKs
+google-genai==3.7.0
+cognee==1.6.12
+archil==0.26.0
+# Tests
+pytest==9.2.0
+pytest-asyncio==1.5.0
