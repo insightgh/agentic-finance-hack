@@ -9,6 +9,10 @@
 
 **The financial agent that learns how to fix itself.**
 
+- **Live demo:** https://rewind-ebqe.onrender.com (free tier: the first visit after idle can take up to a minute)
+- **Demo video (2:36, narrated):** [brag-output/demo/rewind-demo.mp4](brag-output/demo/rewind-demo.mp4)
+- **Presentation:** [presentation/Rewind_Cinematic_Story.pdf](presentation/Rewind_Cinematic_Story.pdf)
+
 Rewind is a hackathon prototype for autonomous finance operations. It watches for a moment when an agent's
 *memory* led to a wrong financial decision. It then traces every downstream operation that decision touched,
 designs competing recovery strategies, and tests each one in its own isolated sandbox fork. It validates the
