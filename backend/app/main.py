@@ -59,3 +59,34 @@ app.add_middleware(CORSMiddleware, allow_origins=[s.frontend_url, "http://localh
 from app.routes.api import router  # noqa: E402
 
 app.include_router(router)
+
+
+# --- Single-service deploy: serve the built dashboard (frontend/dist) from the same origin as the API.
+# Local dev keeps using the Vite dev server on :5173; this only activates when a build is present.
+def _mount_dashboard() -> None:
+    import os
+    from pathlib import Path
+
+    from fastapi import HTTPException
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+
+    dist = Path(os.environ.get("FRONTEND_DIST") or Path(__file__).resolve().parents[2] / "frontend" / "dist").resolve()
+    if not (dist / "index.html").is_file():
+        return
+    if (dist / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def dashboard(path: str):  # registered last, so /api/*, /docs and /openapi.json win
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(status_code=404)
+        candidate = (dist / path).resolve()
+        if path and candidate.is_file() and dist in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(dist / "index.html")
+
+    log.info("serving dashboard build from %s", dist)
+
+
+_mount_dashboard()

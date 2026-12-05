@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.git
+.venv
+.local
+.agents
+.claude
+**/node_modules
+frontend/dist
+brag-output
+benchmark
+docs
+**/__pycache__
+**/.pytest_cache
+backend/tests
+backend/.cognee*

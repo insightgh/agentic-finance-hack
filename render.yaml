@@ -1,0 +1,60 @@
+# Render Blueprint: New > Blueprint > pick this repo. Fill in the secret values when Render asks.
+services:
+  - type: web
+    name: rewind
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # --- secrets (entered in the Render dashboard, never committed)
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: COGNEE_API_KEY
+        sync: false
+      - key: COGNEE_BASE_URL
+        sync: false
+      - key: ARCHIL_API_KEY
+        sync: false
+      - key: NIMBLE_API_KEY
+        sync: false
+      # --- demo-only tokens: random per deploy
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: EVIDENCE_SIGNING_KEY
+        generateValue: true
+      # --- non-secret settings
+      - key: MONGODB_DATABASE
+        value: rewind
+      - key: ARCHIL_REGION
+        value: aws-us-east-1
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_THINKING_LEVEL
+        value: low
+      - key: GEMINI_TIMEOUT_S
+        value: "22"
+      - key: COGNEE_MODE
+        value: auto
+      - key: MEMORY_PROVIDER
+        value: cognee
+      - key: SANDBOX_PROVIDER
+        value: archil
+      - key: REASONING_PROVIDER
+        value: gemini
+      - key: MARKET_DATA_PROVIDER
+        value: nimble
+      - key: DATABASE_PROVIDER
+        value: mongodb
+      - key: DEMO_MODE
+        value: "true"
+      - key: SCENARIO_DATE
+        value: "2026-12-05"
+      - key: DEMO_STEP_DELAY_MS
+        value: "700"
+      - key: APPROVAL_TTL_MINUTES
+        value: "30"
+      - key: ENABLE_CHANGE_STREAMS
+        value: "true"

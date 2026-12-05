@@ -24,3 +24,4 @@ frontend/dist/
 .claude/settings.local.json
 skills-lock.json
 brag-output/work/
+brag-output/demo/work/
