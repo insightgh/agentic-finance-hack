@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+# local runtime
+.local/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cognee_system/
+.cognee_data/
+backend/.cognee*/
+# frontend
+node_modules/
+frontend/dist/
+# misc
+.DS_Store
+*.log
+# agent tooling (local only)
+.agents/
+.claude/skills/
+.claude/settings.local.json
+skills-lock.json
+brag-output/work/

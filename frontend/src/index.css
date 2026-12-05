@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background-color: #F3F5F8;
+  }
+  body {
+    font-family: 'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'tnum' 0;
+    min-width: 1280px;
+  }
+  .font-mono {
+    font-feature-settings: normal;
+  }
+  ::selection {
+    background: rgba(46, 74, 168, 0.18);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #C8D0DA transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #C8D0DA;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .tabular,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid #2E4AA8;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* React Flow theming (light, matches the console palette) */
+.rewind-flow.react-flow {
+  --xy-background-color: #F8FAFC;
+  --xy-edge-stroke-default: #98A2B3;
+  --xy-controls-button-background-color-default: #FFFFFF;
+  --xy-controls-button-background-color-hover-default: #F3F5F8;
+  --xy-controls-button-color-default: #475467;
+  --xy-controls-button-color-hover-default: #101B2D;
+  --xy-controls-button-border-color-default: #E2E6EC;
+  --xy-controls-box-shadow-default: 0 0 0 1px #E2E6EC;
+  background: #F8FAFC;
+}
+.rewind-flow .react-flow__node {
+  border: none;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+.rewind-flow .react-flow__node:focus-visible {
+  outline: none;
+}
+.rewind-flow .react-flow__node:focus-visible > div {
+  box-shadow: 0 0 0 2px rgba(46, 74, 168, 0.6);
+}
+.rewind-flow .react-flow__edge-path {
+  transition: stroke 300ms ease, opacity 200ms ease;
+}
+.rewind-flow .react-flow__edge.animated path.react-flow__edge-path {
+  stroke-dasharray: 6 4;
+}
+.rewind-flow .react-flow__controls {
+  border-radius: 6px;
+  overflow: hidden;
+}
