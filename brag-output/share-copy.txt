@@ -1,0 +1,1 @@
+An AI agent put $60,000 on the wrong invoice. Rewind traced the blast radius, rehearsed three fixes in isolated sandboxes, applied the only one that passed every accounting invariant in one atomic MongoDB transaction, then learned the lesson: baseline 0/2, Rewind 2/2 on new payments. Rewind, the financial agent that learns how to fix itself.
