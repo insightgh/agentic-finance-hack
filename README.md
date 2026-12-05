@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-white.png">
+    <img src="docs/assets/logo.png" alt="Rewind" width="320">
+  </picture>
+</p>
+
 # Rewind
 
 **The financial agent that learns how to fix itself.**
@@ -177,6 +184,11 @@ npm --prefix frontend install && npm --prefix frontend run dev
 
 Sandboxes never receive MongoDB credentials, payment credentials or API keys. They get the simulator
 source, a sanitized snapshot and a plan, and nothing else.
+
+### Deploying
+
+`Dockerfile` and `render.yaml` deploy Rewind as one web service (the API serves the built dashboard). See
+[docs/DEPLOY.md](docs/DEPLOY.md) for the Render steps and the Atlas network-access setting.
 
 ### Tests and benchmark
 

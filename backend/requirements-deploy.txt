@@ -1,0 +1,12 @@
+# Runtime dependencies for the hosted demo (Cognee runs in Cloud mode over HTTPS, so the
+# embedded cognee SDK and the test tools from requirements.txt are not needed here).
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pymongo==4.20.2
+httpx==0.29.0
+python-dotenv
+sse-starlette
+google-genai==3.7.0
+archil==0.26.0
